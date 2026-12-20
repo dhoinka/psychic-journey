@@ -12,8 +12,8 @@ Instructions for coding agents working in the **psychic-journey** repository.
   `/api` prefix before forwarding requests to the Go server.
 - A separate deployment repository owns the core GCP and
   Cloud Run Terraform stacks.
-- [pr-tests.yml](./.github/workflows/pr-tests.yml) runs pull request checks.
-  [publish-images.yml](./.github/workflows/publish-images.yml) builds and pushes
+- [pr.yml](./.github/workflows/pr.yml) runs pull request checks.
+  [release.yml](./.github/workflows/release.yml) builds and pushes
   the API and frontend images to GHCR only on `main` after both check jobs
   pass. It tags each image with the commit SHA and `latest`; it does not deploy.
 - [Dependabot](.github/dependabot.yml) tracks Go, npm, both Dockerfiles and

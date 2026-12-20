@@ -12,11 +12,7 @@ export type Page = {
   next_cursor: string;
 };
 
-export async function request<T = void>(
-  path: string,
-  method = 'GET',
-  body?: object,
-): Promise<T> {
+export async function request<T = void>(path: string, method = 'GET', body?: object): Promise<T> {
   const response = await fetch('/api/' + path, {
     method,
     headers: body && { 'Content-Type': 'application/json' },

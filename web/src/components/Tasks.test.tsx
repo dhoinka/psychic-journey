@@ -1,5 +1,6 @@
 import { render, fireEvent, waitFor } from '@solidjs/testing-library';
 import { expect, test, vi, afterEach } from 'vitest';
+
 import Home from '../routes/index';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -38,10 +39,7 @@ test('loads, creates, completes and filters shared tasks', async () => {
   await waitFor(() => expect(ui.getByLabelText('Complete Pack')).toBeChecked());
   fireEvent.click(ui.getByText('Completed'));
   await waitFor(() =>
-    expect(api).toHaveBeenCalledWith(
-      '/api/tasks?limit=50&completed=true',
-      expect.anything(),
-    ),
+    expect(api).toHaveBeenCalledWith('/api/tasks?limit=50&completed=true', expect.anything()),
   );
 });
 
@@ -62,7 +60,10 @@ test('recovers from a failed load and restores a task from Trash', async () => {
   await ui.findByText('No tasks in this view');
   fireEvent.click(ui.getByRole('button', { name: 'Trash' }));
   fireEvent.click(await ui.findByText('Restore'));
-  await waitFor(() => expect(api).toHaveBeenCalledWith(
-    '/api/tasks/abc/restore', expect.objectContaining({ method: 'POST' }),
-  ));
+  await waitFor(() =>
+    expect(api).toHaveBeenCalledWith(
+      '/api/tasks/abc/restore',
+      expect.objectContaining({ method: 'POST' }),
+    ),
+  );
 });

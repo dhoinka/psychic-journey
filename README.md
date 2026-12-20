@@ -217,6 +217,7 @@ For the frontend, start from the repository root in a fresh shell:
 cd web
 npm ci
 npm run lint
+npm run format:check
 npx tsc --noEmit
 npm test -- --run
 npm run build
@@ -224,8 +225,9 @@ npm run build
 
 ## Publishing and deployment
 
-[Pull request checks](.github/workflows/pr-tests.yml) run Go tests and test
-and build the frontend for PRs targeting `main`. The [publish workflow](.github/workflows/publish-images.yml)
+[Pull request checks](.github/workflows/pr.yml) run Go tests for PRs targeting `main`.
+They also check frontend linting, formatting, and types before running tests
+and building the frontend. The [publish workflow](.github/workflows/release.yml)
 runs those checks plus Go vet and build on pushes to `main` and manual runs.
 Only runs on `main` publish images, and only after both check jobs pass.
 Both images support `linux/amd64` and `linux/arm64` under the commit SHA and `latest` tags.

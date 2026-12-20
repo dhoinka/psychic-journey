@@ -8,7 +8,10 @@
     "build": "vite build",
     "serve": "vite preview",
     "test": "vitest",
-    "lint": "oxlint src"
+    "lint": "oxlint src",
+    "format": "oxfmt --write src *.ts",
+    "format:check": "oxfmt --check src *.ts",
+    "lint:fix": "oxlint src --fix"
   },
   "license": "MIT",
   "devDependencies": {
@@ -20,6 +23,7 @@
     "eslint-plugin-solid": "~0.20.0",
     "filesystem-routing": "0.5.0",
     "jsdom": "^31.0.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "~1.98.0",
     "typescript": "^7.0.2",
     "vite": "^8.1.5",

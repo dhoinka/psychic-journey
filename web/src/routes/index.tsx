@@ -1,4 +1,5 @@
 import { createSignal, For, onSettled, Show } from 'solid-js';
+
 import { request, type List, type Page, type Task } from '../api';
 
 const empty: Page = { tasks: [], total: 0, completed: 0, next_cursor: '' };
@@ -37,11 +38,7 @@ export default function Home() {
         request<Page>('tasks?' + params),
       ]);
       setLists(groups);
-      setPage(
-        more
-          ? { ...result, tasks: previous.tasks.concat(result.tasks) }
-          : result,
-      );
+      setPage(more ? { ...result, tasks: previous.tasks.concat(result.tasks) } : result);
     } catch {
       setError('Could not load tasks. Check your connection and refresh.');
     } finally {
@@ -52,12 +49,7 @@ export default function Home() {
     void load();
   });
 
-  async function change(
-    path: string,
-    method: string,
-    body?: object,
-    done?: () => void,
-  ) {
+  async function change(path: string, method: string, body?: object, done?: () => void) {
     setBusy(true);
     setError('');
     try {
@@ -65,9 +57,7 @@ export default function Home() {
       if (path === 'lists' && result) setList(result.id);
       done?.();
     } catch {
-      setError(
-        'Could not confirm the change. Refresh to check before trying again.',
-      );
+      setError('Could not confirm the change. Refresh to check before trying again.');
       setBusy(false);
       return;
     }
@@ -75,26 +65,16 @@ export default function Home() {
   }
 
   function nameList(group?: List) {
-    const name = window
-      .prompt(group ? 'Rename list' : 'New list name', group?.name)
-      ?.trim();
+    const name = window.prompt(group ? 'Rename list' : 'New list name', group?.name)?.trim();
     if (name)
-      void change(
-        group ? 'lists/' + group.id : 'lists',
-        group ? 'PATCH' : 'POST',
-        { name },
-      );
+      void change(group ? 'lists/' + group.id : 'lists', group ? 'PATCH' : 'POST', { name });
   }
 
   function remove(task: Task) {
     const permanent = trash();
     if (
       permanent &&
-      !confirm(
-        'Permanently delete “' +
-          task.title +
-          '” and its subtasks for everyone?',
-      )
+      !confirm('Permanently delete “' + task.title + '” and its subtasks for everyone?')
     )
       return;
     void change('tasks/' + task.id + (permanent ? '/permanent' : ''), 'DELETE');
@@ -106,11 +86,7 @@ export default function Home() {
         <strong>
           <span class="mark">✓</span> Journey
         </strong>
-        <button
-          onClick={() => load()}
-          disabled={busy()}
-          aria-label="Refresh tasks"
-        >
+        <button onClick={() => load()} disabled={busy()} aria-label="Refresh tasks">
           ↻ Refresh
         </button>
       </header>
@@ -123,11 +99,7 @@ export default function Home() {
               ? 'Shared tasks'
               : page().completed + ' of ' + page().total + ' completed'}
         </div>
-        <progress
-          aria-label="Completion"
-          max={page().total || 1}
-          value={page().completed}
-        />
+        <progress aria-label="Completion" max={page().total || 1} value={page().completed} />
       </section>
       <Show when={error()}>
         <p role="alert">{error()}</p>
@@ -159,11 +131,8 @@ export default function Home() {
                 <button onClick={() => nameList(group())}>Rename</button>
                 <button
                   onClick={() =>
-                    change(
-                      'lists/' + list(),
-                      'PATCH',
-                      { archived: !group().archived },
-                      () => setList(''),
+                    change('lists/' + list(), 'PATCH', { archived: !group().archived }, () =>
+                      setList(''),
                     )
                   }
                 >
@@ -219,12 +188,7 @@ export default function Home() {
                 );
             }}
           >
-            <input
-              required
-              name="title"
-              placeholder="What needs doing?"
-              aria-label="New task"
-            />
+            <input required name="title" placeholder="What needs doing?" aria-label="New task" />
             <input type="date" name="date" aria-label="Due date" />
             <button class="primary">＋ Add task</button>
           </form>
@@ -245,9 +209,7 @@ export default function Home() {
           </For>
         </nav>
         <Show when={!page().tasks.length && !busy() && !error()}>
-          <p class="empty">
-            {trash() ? 'No tasks in Trash' : 'No tasks in this view'}
-          </p>
+          <p class="empty">{trash() ? 'No tasks in Trash' : 'No tasks in this view'}</p>
         </Show>
         <For each={page().tasks}>
           {(task) => {
@@ -290,16 +252,10 @@ export default function Home() {
                   <Show
                     when={!trash()}
                     fallback={
-                      <button onClick={() => change(path + '/restore', 'POST')}>
-                        Restore
-                      </button>
+                      <button onClick={() => change(path + '/restore', 'POST')}>Restore</button>
                     }
                   >
-                    <button
-                      onClick={() =>
-                        setEditing(editing() === task.id ? '' : task.id)
-                      }
-                    >
+                    <button onClick={() => setEditing(editing() === task.id ? '' : task.id)}>
                       {editing() === task.id ? 'Close' : 'Edit'}
                     </button>
                   </Show>
@@ -312,9 +268,7 @@ export default function Home() {
                     class="row"
                     onSubmit={(e) => {
                       e.preventDefault();
-                      const data = Object.fromEntries(
-                        new FormData(e.currentTarget),
-                      );
+                      const data = Object.fromEntries(new FormData(e.currentTarget));
                       const title = String(data.title).trim();
                       if (title)
                         void change(
@@ -325,12 +279,7 @@ export default function Home() {
                         );
                     }}
                   >
-                    <input
-                      required
-                      name="title"
-                      aria-label="Task title"
-                      value={task.title}
-                    />
+                    <input required name="title" aria-label="Task title" value={task.title} />
                     <input
                       type="date"
                       name="due_date"
@@ -369,10 +318,7 @@ export default function Home() {
                           <span class="summary">{s.title}</span>
                           <button
                             onClick={() => {
-                              const title = prompt(
-                                'Rename subtask',
-                                s.title,
-                              )?.trim();
+                              const title = prompt('Rename subtask', s.title)?.trim();
                               if (title) void change(url, 'PATCH', { title });
                             }}
                           >
@@ -380,10 +326,7 @@ export default function Home() {
                           </button>
                           <button
                             class="danger"
-                            onClick={() =>
-                              confirm('Remove this subtask?') &&
-                              change(url, 'DELETE')
-                            }
+                            onClick={() => confirm('Remove this subtask?') && change(url, 'DELETE')}
                           >
                             Remove
                           </button>
@@ -395,11 +338,8 @@ export default function Home() {
                     class="row"
                     onSubmit={(e) => {
                       e.preventDefault();
-                      const title = String(
-                        new FormData(e.currentTarget).get('title'),
-                      ).trim();
-                      if (title)
-                        void change(path + '/subtasks', 'POST', { title });
+                      const title = String(new FormData(e.currentTarget).get('title')).trim();
+                      if (title) void change(path + '/subtasks', 'POST', { title });
                     }}
                   >
                     <input

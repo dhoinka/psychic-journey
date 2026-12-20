@@ -1,7 +1,7 @@
-import { loadEnv } from 'vite';
-import { fileRoutes } from 'filesystem-routing/vite';
-import { defineConfig } from 'vitest/config';
 import solid from '@solidjs/vite-plugin';
+import { fileRoutes } from 'filesystem-routing/vite';
+import { loadEnv } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   // Turnkey client mode: no index.html and no mount file — the plugin generates

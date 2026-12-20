@@ -12,6 +12,7 @@ Search runs on Enter or Search. Refresh picks up changes from other users.
 ## Checks
 
 ```sh
+npm run format:check
 npm run lint
 npx tsc --noEmit
 npm test -- --run
@@ -25,3 +26,5 @@ Caddy and forwards requests to `TASK_API_URL`, stripping the prefix. This
 variable is required at container startup. Use an API origin reachable from
 the container, without a trailing slash. The container
 listens on `PORT` (8080 by default).
+
+Run `npm run format` to apply Oxfmt formatting and `npm run lint:fix` to apply Oxlint fixes.
