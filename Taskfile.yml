@@ -1,0 +1,68 @@
+version: '3'
+
+vars:
+  APP: psychic-journey
+  BIN_DIR: bin
+  BIN: '{{.BIN_DIR}}/{{.APP}}'
+  PACKAGE: ./cmd/psychic-journey
+
+tasks:
+  default:
+    desc: Run formatting, tests, vet, and build
+    cmd: check
+
+  all:
+    desc: Run formatting, tests, vet, and build
+    cmd: check
+
+  build:
+    desc: Build the application into bin/
+    dir: api
+    cmds:
+      - mkdir -p ../{{.BIN_DIR}}
+      - go build -o ../{{.BIN}} {{.PACKAGE}}
+
+  run:
+    desc: Run the application locally
+    dir: api
+    cmd: go run {{.PACKAGE}}
+
+  fmt:
+    desc: Format all Go source files
+    dir: api
+    cmd: gofmt -w .
+
+  test:
+    desc: Run all tests
+    dir: api
+    cmd: go test ./...
+
+  vet:
+    desc: Run Go static analysis
+    dir: api
+    cmd: go vet ./...
+
+  tidy:
+    desc: Synchronize Go module dependencies
+    dir: api
+    cmd: go mod tidy
+
+  proto:
+    desc: Generate Go protobuf message types
+    dir: api
+    cmd: protoc --go_out=. --go_opt=module=github.com/dhoinka/psychic-journey {{.PROTO_FILES}}
+    vars:
+      PROTO_FILES:
+        sh: find proto -name '*.proto' -type f
+
+  check:
+    desc: Run formatting, tests, vet, and build
+    cmds:
+      - task: fmt
+      - task: test
+      - task: vet
+      - task: build
+
+  clean:
+    desc: Remove build artifacts
+    cmd: rm -rf ./bin

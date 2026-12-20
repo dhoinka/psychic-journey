@@ -1,0 +1,30 @@
+{
+	log {
+		output stdout
+		format json {
+			message_key message
+			level_key severity
+		}
+	}
+}
+
+:{$PORT:8080} {
+	log {
+		output stdout
+		format json {
+			message_key message
+			level_key severity
+		}
+	}
+
+	handle_path /api/* {
+		reverse_proxy {$TASK_API_URL} {
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	handle {
+		root * /srv
+		file_server
+	}
+}

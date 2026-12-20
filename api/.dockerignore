@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+gha-creds-*.json
+application_default_credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+bin
+psychic-journey
+terraform

@@ -1,0 +1,55 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /api
+    schedule:
+      interval: cron
+      cronjob: '0 3 * * *'
+    groups:
+      go-patch:
+        patterns: ['*']
+        update-types: [patch]
+      go-major-minor:
+        patterns: ['*']
+        update-types: [major, minor]
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: cron
+      cronjob: '0 3 * * *'
+    groups:
+      npm-patch:
+        patterns: ['*']
+        update-types: [patch]
+      npm-major-minor:
+        patterns: ['*']
+        update-types: [major, minor]
+
+  - package-ecosystem: docker
+    directories:
+      - /api
+      - /web
+    schedule:
+      interval: cron
+      cronjob: '0 3 * * *'
+    groups:
+      docker-patch:
+        patterns: ['*']
+        update-types: [patch]
+      docker-major-minor:
+        patterns: ['*']
+        update-types: [major, minor]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: '0 3 * * *'
+    groups:
+      actions-patch:
+        patterns: ['*']
+        update-types: [patch]
+      actions-major-minor:
+        patterns: ['*']
+        update-types: [major, minor]
