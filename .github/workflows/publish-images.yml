@@ -133,3 +133,22 @@ jobs:
             ${{ env.WEB_IMAGE }}:latest
           cache-from: type=gha,scope=web
           cache-to: type=gha,scope=web,mode=max
+
+  cleanup:
+    name: Keep the three newest ${{ matrix.image }} images
+    needs: [build-api, build-web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web]
+    steps:
+      - uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          package: ${{ github.event.repository.name }}-${{ matrix.image }}
+          keep-n-tagged: 3
+          delete-untagged: true
+          validate: true

@@ -234,6 +234,11 @@ The workflow uses GitHub’s built-in `GITHUB_TOKEN` to publish
 `ghcr.io/dhoinka/psychic-journey-api` and `ghcr.io/dhoinka/psychic-journey-web`.
 No Google Cloud credentials are needed to publish.
 
+After both pushes succeed, cleanup keeps the three newest tagged images per
+package and removes unused untagged images. Each multi-platform image counts
+once. For deletion, grant this repository **Admin** under **Manage Actions
+access** in both GHCR packages' settings.
+
 Terraform and the manual Cloud Run workflow live in a separate deployment
 repository. The web container requires `TASK_API_URL` at runtime.
 
