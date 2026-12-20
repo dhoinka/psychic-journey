@@ -228,7 +228,7 @@ npm run build
 and build the frontend for PRs targeting `main`. The [publish workflow](.github/workflows/publish-images.yml)
 runs those checks plus Go vet and build on pushes to `main` and manual runs.
 Only runs on `main` publish images, and only after both check jobs pass.
-Both Linux/amd64 images receive the commit SHA and `latest` tags.
+Both images support `linux/amd64` and `linux/arm64` under the commit SHA and `latest` tags.
 
 The workflow uses GitHub’s built-in `GITHUB_TOKEN` to publish
 `ghcr.io/dhoinka/psychic-journey-api` and `ghcr.io/dhoinka/psychic-journey-web`.
