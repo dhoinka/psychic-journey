@@ -11,6 +11,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -o /app/server ./cmd/psychic-jou
 
 # --- Run stage ---
 FROM scratch
+LABEL org.opencontainers.image.source="https://github.com/dhoinka/psychic-journey"
 
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=builder /app/server /server
