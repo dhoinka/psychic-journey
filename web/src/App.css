@@ -1,3 +1,7 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
 * {
   box-sizing: border-box;
 }
@@ -31,15 +35,6 @@ header {
 strong {
   font-size: 23px;
   letter-spacing: -1px;
-}
-.mark {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 12px;
-  background: #15675a;
-  color: white;
 }
 .banner {
   padding: 32px;

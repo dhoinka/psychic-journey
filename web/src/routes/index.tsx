@@ -92,7 +92,10 @@ export default function Home() {
     <main>
       <header>
         <strong>
-          <span class="mark">✓</span> Journey
+          <span class="inline-grid size-[34px] place-items-center rounded-[12px] bg-[#15675a] text-white">
+            ✓
+          </span>{' '}
+          Journey
         </strong>
         <button onClick={() => load()} disabled={busy()} aria-label="Refresh tasks">
           ↻ Refresh
