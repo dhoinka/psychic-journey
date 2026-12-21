@@ -2,6 +2,7 @@ export type List = { id: string; name: string; archived: boolean };
 export type Item = { id: string; title: string; completed: boolean };
 export type Task = Item & {
   list_id: string;
+  priority?: string;
   due_date?: string;
   subtasks: Item[];
 };

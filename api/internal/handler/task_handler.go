@@ -33,6 +33,9 @@ func (h *TaskHandler) Create(c *echo.Context) error {
 	if input.ListID != nil {
 		task.ListID = *input.ListID
 	}
+	if input.Priority != nil {
+		task.Priority = *input.Priority
+	}
 	if err := h.validateList(ctx, task.ListID); err != nil {
 		return err
 	}
@@ -113,6 +116,9 @@ func (h *TaskHandler) Update(c *echo.Context) error {
 				task.DueDate = nil
 			}
 		}
+		if input.Priority != nil {
+			task.Priority = *input.Priority
+		}
 		return nil
 	})
 }
@@ -178,6 +184,9 @@ func decodeTask(c *echo.Context, requireCompleted bool) (taskInput, error) {
 		if !validDate(*input.DueDate) {
 			return taskInput{}, echo.NewHTTPError(http.StatusBadRequest, "due_date must be a valid YYYY-MM-DD date")
 		}
+	}
+	if input.Priority != nil && *input.Priority != "" && !validPriorities[*input.Priority] {
+		return taskInput{}, echo.NewHTTPError(http.StatusBadRequest, "priority must be low, medium, or high")
 	}
 	input.Title = title
 	return input, nil

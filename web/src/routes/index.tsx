@@ -4,12 +4,19 @@ import { request, type List, type Page, type Task } from '../api';
 
 const empty: Page = { tasks: [], total: 0, completed: 0, next_cursor: '' };
 const filters = ['All', 'Open', 'Completed', 'Scheduled', 'Trash'];
+const priorities = ['low', 'medium', 'high'];
+const priorityColors: Record<string, string> = {
+  low: '#4caf50',
+  medium: '#ff9800',
+  high: '#f44336',
+};
 
 export default function Home() {
   const [lists, setLists] = createSignal<List[]>([]);
   const [page, setPage] = createSignal(empty);
   const [list, setList] = createSignal('');
   const [filter, setFilter] = createSignal('All');
+  const [priority, setPriority] = createSignal('');
   const [query, setQuery] = createSignal('');
   const [busy, setBusy] = createSignal(true);
   const [error, setError] = createSignal('');
@@ -28,6 +35,7 @@ export default function Home() {
     if (more) params.set('cursor', previous.next_cursor);
     if (list()) params.set('list_id', list());
     if (query()) params.set('q', query());
+    if (priority()) params.set('priority', priority());
     if (trash()) params.set('trash', 'true');
     if (filter() === 'Scheduled') params.set('scheduled', 'true');
     if (['Open', 'Completed'].includes(filter()))
@@ -179,6 +187,7 @@ export default function Home() {
                   {
                     title,
                     list_id: list(),
+                    priority: values.get('priority') || undefined,
                     due_date: values.get('date') || undefined,
                   },
                   () => {
@@ -189,6 +198,10 @@ export default function Home() {
             }}
           >
             <input required name="title" placeholder="What needs doing?" aria-label="New task" />
+            <select name="priority" aria-label="Priority">
+              <option value="">No priority</option>
+              <For each={priorities}>{(p) => <option value={p}>{p}</option>}</For>
+            </select>
             <input type="date" name="date" aria-label="Due date" />
             <button class="primary">＋ Add task</button>
           </form>
@@ -204,6 +217,31 @@ export default function Home() {
                 }}
               >
                 {name}
+              </button>
+            )}
+          </For>
+        </nav>
+        <nav class="priority-filter">
+          <button
+            aria-pressed={priority() === '' ? 'true' : 'false'}
+            onClick={() => {
+              setPriority('');
+              void load();
+            }}
+          >
+            Any priority
+          </button>
+          <For each={priorities}>
+            {(p) => (
+              <button
+                aria-pressed={priority() === p ? 'true' : 'false'}
+                onClick={() => {
+                  setPriority(p);
+                  void load();
+                }}
+                style={{ color: priorityColors[p] }}
+              >
+                {p}
               </button>
             )}
           </For>
@@ -234,6 +272,14 @@ export default function Home() {
                   </Show>
                   <div class="summary">
                     <span class={{ done: task.completed }}>{task.title}</span>
+                    <Show when={task.priority}>
+                      <span
+                        class="priority-badge"
+                        style={{ background: priorityColors[task.priority!] }}
+                      >
+                        {task.priority}
+                      </span>
+                    </Show>
                     <small>
                       {[
                         group()?.name,
@@ -280,6 +326,18 @@ export default function Home() {
                     }}
                   >
                     <input required name="title" aria-label="Task title" value={task.title} />
+                    <select name="priority" aria-label="Edit priority">
+                      <option value="" selected={!task.priority}>
+                        No priority
+                      </option>
+                      <For each={priorities}>
+                        {(p) => (
+                          <option value={p} selected={task.priority === p}>
+                            {p}
+                          </option>
+                        )}
+                      </For>
+                    </select>
                     <input
                       type="date"
                       name="due_date"

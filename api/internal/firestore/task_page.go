@@ -43,6 +43,9 @@ func (f *Client) ReadTasks(ctx context.Context, tasks, lists string, q handler.T
 	if q.ListID != "" {
 		base = base.Where("list_id", "==", q.ListID)
 	}
+	if q.Priority != "" {
+		base = base.Where("priority", "==", q.Priority)
+	}
 	if q.Search == "" {
 		page, err := f.indexedPage(ctx, base, q, archived)
 		// Composite indexes can still be building when a revision rolls out.
@@ -152,7 +155,7 @@ func (f *Client) indexedPage(ctx context.Context, base firestore.Query, q handle
 // supports old documents during a rolling upgrade.
 func (f *Client) projectedPage(ctx context.Context, base firestore.Query, q handler.TaskQuery, archived map[string]bool) (handler.TaskPage, error) {
 	var page handler.TaskPage
-	iter := base.Select("due_date", "list_id", "title", "completed").Documents(ctx)
+	iter := base.Select("due_date", "list_id", "title", "completed", "priority").Documents(ctx)
 	defer iter.Stop()
 	type match struct {
 		date string
@@ -173,6 +176,9 @@ func (f *Client) projectedPage(ctx context.Context, base firestore.Query, q hand
 		}
 		date := task.DateKey()
 		if archived[task.ListID] || (q.Through != "" && date > q.Through) || !strings.Contains(strings.ToLower(task.Title), q.Search) {
+			continue
+		}
+		if q.Priority != "" && task.Priority != q.Priority {
 			continue
 		}
 		page.Total++

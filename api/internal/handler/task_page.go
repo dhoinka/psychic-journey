@@ -27,6 +27,7 @@ type TaskQuery struct {
 	Limit              int
 	ListID             string
 	Completed          *bool
+	Priority           string
 	Through            string
 	Search             string
 	AfterDate, AfterID string
@@ -120,6 +121,11 @@ func parseTaskQuery(raw string) (TaskQuery, error) {
 			q.Through = value
 		case "q":
 			q.Search = strings.ToLower(strings.TrimSpace(value))
+		case "priority":
+			if !validPriorities[value] {
+				return q, invalid
+			}
+			q.Priority = value
 		case "cursor":
 			key, err := base64.RawURLEncoding.DecodeString(value)
 			if err != nil || len(key) != 46 {
