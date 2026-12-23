@@ -14,7 +14,7 @@ body {
     sans-serif;
 }
 main {
-  width: min(840px, 94%);
+  width: min(1060px, 94%);
   margin: 0 auto 80px;
 }
 header,
@@ -135,7 +135,7 @@ nav {
   margin: 22px 0 14px;
   gap: 2px;
 }
-nav button:last-child {
+nav:not(.smart) button:last-child {
   margin-left: auto;
 }
 article {
@@ -227,5 +227,45 @@ input[type='checkbox'] {
   }
   .row {
     gap: 6px;
+  }
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 30px;
+}
+.smart {
+  align-self: start;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.smart h2,
+.day {
+  font-size: 15px;
+  margin: 12px 10px;
+}
+.smart button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.smart button span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+@media (max-width: 950px) {
+  .workspace {
+    display: block;
+  }
+  .smart {
+    display: flex;
+    margin-bottom: 16px;
+  }
+  .smart h2 {
+    width: 100%;
+    margin: 0;
   }
 }

@@ -67,3 +67,36 @@ test('recovers from a failed load and restores a task from Trash', async () => {
     ),
   );
 });
+
+test('counts open tasks across pages and updates after completion', async () => {
+  let completed = false;
+  const task = {
+    id: 'a',
+    title: 'Late task',
+    completed: false,
+    due_date: '2001-01-01',
+    subtasks: [],
+  };
+  vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+    if (url === '/api/lists') return Response.json([]);
+    if (options.method === 'PUT') {
+      completed = true;
+      return Response.json({ ...task, completed });
+    }
+    const open = url.includes('completed=false');
+    const second = url.includes('cursor=next');
+    const tasks = second && !completed ? [task] : [];
+    return Response.json({
+      tasks,
+      total: tasks.length,
+      completed: 0,
+      next_cursor: open && !second ? 'next' : '',
+    });
+  });
+  const ui = render(() => <Home />);
+  await ui.findByText('No tasks in this view');
+  fireEvent.click(await ui.findByRole('button', { name: /Today *1/ }));
+  fireEvent.click(await ui.findByLabelText('Complete Late task'));
+  await ui.findByRole('button', { name: /Overdue *0/ });
+  await ui.findByText('No tasks in this view');
+});
